@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified REST API - Tag Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>Tag Manager</h1>
+            <p>Unified REST API</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+
+            <button class="tab-button active" data-tab="register">
+                Register Tag
+            </button>
+
+            <button class="tab-button" data-tab="registered">
+                Registered Tags
+            </button>
+
+        </nav>
+
+        <!-- Register Tab -->
+        <section id="register" class="tab-content active">
+
+            <div class="form-card">
+
+                <h2 id="formTitle">Register New Tag</h2>
+
+                <form id="tagForm">
+
+                    <div class="form-group">
+                        <label for="name">Tag Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Example: TT-001"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="datatype">Datatype</label>
+
+                        <select id="datatype" required>
+                            <option value="">Loading Datatypes...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Enter Tag description"
+                            rows="4"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="submitButton">
+                            Register Tag
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelButton"
+                            class="cancel-button"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <p id="message"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Registered Tags Tab -->
+        <section id="registered" class="tab-content">
+
+            <div class="table-card">
+
+                <div class="table-header">
+                    <h2>Registered Tags</h2>
+
+                    <button type="button" id="refreshButton">
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Datatype</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tagsTableBody">
+                            <tr>
+                                <td colspan="5">Loading Tags...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

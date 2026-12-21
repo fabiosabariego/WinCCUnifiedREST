@@ -1,0 +1,476 @@
+
+/* ========================================
+   GENERAL
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263238;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+header p {
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ========================================
+   TABS
+======================================== */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #dce2ea;
+    margin-bottom: 25px;
+}
+
+.tab-button {
+    padding: 12px 22px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+    color: #2563eb;
+}
+
+.tab-button.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+    font-weight: 600;
+}
+
+/* ========================================
+   TAB CONTENT
+======================================== */
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.form-card,
+.table-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+}
+
+.form-card h2,
+.table-card h2 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #475569;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5dce6;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #334155;
+    background: #f8fafc;
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #94a3b8;
+    background: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a0aec0;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ========================================
+   FORM BUTTONS
+======================================== */
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.form-actions button,
+#refreshButton {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* REGISTER BUTTON */
+
+#submitButton {
+    background: #2563eb;
+    color: #ffffff;
+
+    box-shadow: 0 3px 7px rgba(37, 99, 235, 0.20);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#submitButton:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(37, 99, 235, 0.28);
+}
+
+#submitButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.20);
+}
+
+#submitButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-button {
+    background: #e2e8f0;
+    color: #475569;
+    transition: background 0.2s ease;
+}
+
+.cancel-button:hover {
+    background: #cbd5e1;
+}
+
+/* ========================================
+   MESSAGES
+======================================== */
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ========================================
+   TABLE HEADER
+======================================== */
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.table-header h2 {
+    margin-bottom: 0;
+}
+
+#refreshButton {
+    background: #2563eb;
+    color: #ffffff;
+    transition: background 0.2s ease;
+}
+
+#refreshButton:hover {
+    background: #1d4ed8;
+}
+
+/* ========================================
+   TABLE SCROLL
+======================================== */
+
+.table-container {
+    width: 100%;
+    max-height: 484px;
+    overflow-y: auto;
+    overflow-x: auto;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+/* Scrollbar */
+
+.table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ========================================
+   TABLE
+======================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+thead {
+    background: #e9eef5;
+}
+
+/* Sticky header */
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #e9eef5;
+}
+
+th {
+    height: 44px;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 1px solid #dce2ea;
+}
+
+td {
+    height: 44px;
+    padding: 10px 12px;
+    color: #334155;
+    border-bottom: 1px solid #e2e8f0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Alternating row colors */
+
+tbody tr:nth-child(odd) {
+    background: #f1f3f6;
+}
+
+tbody tr:nth-child(even) {
+    background: #ffffff;
+}
+
+/* Hover */
+
+tbody tr:hover {
+    background: #e1ebfa;
+    transition: background 0.2s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   TABLE ACTIONS
+======================================== */
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.icon-button svg {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2;
+}
+
+/* EDIT */
+
+.edit-button {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.edit-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* DELETE */
+
+.delete-button {
+    background: #475569;
+    color: #ffffff;
+}
+
+.delete-button:hover {
+    background: #334155;
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .form-card,
+    .table-card {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .tabs {
+        gap: 0;
+    }
+
+    .tab-button {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .table-header {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .actions {
+        gap: 5px;
+    }
+
+    .icon-button {
+        width: 31px;
+        height: 31px;
+    }
+}
