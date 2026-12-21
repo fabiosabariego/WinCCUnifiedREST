@@ -1,0 +1,18 @@
+# Dependências Node.js
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Arquivos temporários
+.tmp/
+temp/
+
+# Configurações locais do VS Code
+.vscode/
