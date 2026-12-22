@@ -519,6 +519,32 @@ table {
     font-size: 14px;
 }
 
+/* Column widths */
+th:nth-child(1),
+td:nth-child(1) {
+    width: 45px;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 25%;
+}
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 15%;
+}
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: auto;
+}
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 100px;
+}
+
 thead th {
     position: sticky;
     top: 0;
@@ -533,6 +559,10 @@ th {
     font-weight: 600;
     color: #475569;
     border-bottom: 1px solid #dce2ea;
+}
+
+th:nth-child(5) {
+    text-align: center;
 }
 
 td {
@@ -865,4 +895,3 @@ tbody td:first-child {
     }
 
 }
-
