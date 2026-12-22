@@ -1,12 +1,15 @@
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Unified REST API - Tag Manager</title>
+
     <link rel="stylesheet" href="style.css">
+
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
@@ -15,74 +18,235 @@
     <main class="container">
 
         <header>
-            <h1>Tag Manager</h1>
-            <p>Unified REST API</p>
+            <div class="header-icon">
+                <i data-lucide="database"></i>
+            </div>
+
+            <div>
+                <h1>Tag Manager</h1>
+                <p>Unified REST API</p>
+            </div>
         </header>
 
-        <!-- Navigation Tabs -->
+
+        <!-- NAVIGATION -->
+
         <nav class="tabs">
 
-            <button class="tab-button active" data-tab="register">
-                Register Tag
+            <button
+                class="tab-button active"
+                data-tab="registered">
+
+                <i data-lucide="list"></i>
+                <span>Registered Tags</span>
+
             </button>
 
-            <button class="tab-button" data-tab="registered">
-                Registered Tags
+            <button
+                class="tab-button"
+                data-tab="register">
+
+                <i data-lucide="plus-circle"></i>
+                <span>Register Tag</span>
+
             </button>
 
         </nav>
 
-        <!-- Register Tab -->
-        <section id="register" class="tab-content active">
+
+        <!-- REGISTERED TAGS -->
+
+        <section id="registered" class="tab-content active">
+
+            <div class="table-card">
+
+                <div class="table-header">
+
+                    <div>
+                        <h2>Registered Tags</h2>
+
+                        <p class="section-description">
+                            View and manage your registered Tags.
+                        </p>
+                    </div>
+
+                    <div class="table-actions">
+
+                        <button type="button" id="importButton">
+                            <i data-lucide="file-up"></i>
+                            Import Tags
+                        </button>
+
+                        <button type="button" id="refreshButton">
+                            <i data-lucide="refresh-cw"></i>
+                            Refresh
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BULK ACTIONS -->
+
+                <div class="bulk-actions">
+
+                    <div class="selection-info">
+                        <i data-lucide="check-square"></i>
+
+                        <span id="selectedCount">
+                            0 Tags selected
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="deleteSelectedButton"
+                        disabled>
+
+                        <i data-lucide="trash-2"></i>
+                        Delete Selected
+
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="file"
+                    id="excelFile"
+                    accept=".xlsx"
+                    hidden>
+
+
+                <!-- TAG TABLE -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th class="checkbox-column">
+                                    <input
+                                        type="checkbox"
+                                        id="selectAllTags"
+                                        title="Select all Tags">
+                                </th>
+
+                                <th>Name</th>
+                                <th>Datatype</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tagsTableBody">
+
+                            <tr>
+                                <td colspan="5">
+                                    Loading Tags...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGISTER TAG -->
+
+        <section id="register" class="tab-content">
 
             <div class="form-card">
 
-                <h2 id="formTitle">Register New Tag</h2>
+                <div class="form-heading">
+
+                    <div class="form-heading-icon">
+                        <i data-lucide="tag"></i>
+                    </div>
+
+                    <div>
+                        <h2 id="formTitle">Register New Tag</h2>
+
+                        <p class="section-description">
+                            Enter the information below to register a Tag.
+                        </p>
+                    </div>
+
+                </div>
+
 
                 <form id="tagForm">
 
                     <div class="form-group">
+
                         <label for="name">Tag Name</label>
 
                         <input
                             type="text"
                             id="name"
                             placeholder="Example: TT-001"
-                            required
-                        >
+                            required>
+
                     </div>
 
+
                     <div class="form-group">
+
                         <label for="datatype">Datatype</label>
 
                         <select id="datatype" required>
-                            <option value="">Loading Datatypes...</option>
+
+                            <option value="">
+                                Loading Datatypes...
+                            </option>
+
                         </select>
+
                     </div>
 
+
                     <div class="form-group">
+
                         <label for="description">Description</label>
 
                         <textarea
                             id="description"
                             placeholder="Enter Tag description"
-                            rows="4"
-                        ></textarea>
+                            rows="4"></textarea>
+
                     </div>
+
 
                     <div class="form-actions">
 
                         <button type="submit" id="submitButton">
+
+                            <i data-lucide="save"></i>
                             Register Tag
+
                         </button>
 
                         <button
                             type="button"
                             id="cancelButton"
                             class="cancel-button"
-                            hidden
-                        >
+                            hidden>
+
+                            <i data-lucide="x"></i>
                             Cancel
+
                         </button>
 
                     </div>
@@ -95,50 +259,74 @@
 
         </section>
 
-        <!-- Registered Tags Tab -->
-        <section id="registered" class="tab-content">
+    </main>
 
-            <div class="table-card">
 
-                <div class="table-header">
-                    <h2>Registered Tags</h2>
+    <!-- IMPORT MODAL -->
 
-                    <button type="button" id="refreshButton">
-                        Refresh
-                    </button>
+    <div id="importModal" class="modal-overlay" hidden>
+
+        <div class="modal-card">
+
+            <div id="modalIcon" class="modal-icon">
+                <i data-lucide="file-spreadsheet"></i>
+            </div>
+
+            <h2 id="modalTitle">Importing Tags</h2>
+
+            <p id="modalMessage">
+                Please wait while the file is being processed.
+            </p>
+
+
+            <div id="importResults" hidden>
+
+                <div class="result-grid">
+
+                    <div class="result-item inserted">
+                        <strong id="insertedCount">0</strong>
+                        <span>Inserted</span>
+                    </div>
+
+                    <div class="result-item updated">
+                        <strong id="updatedCount">0</strong>
+                        <span>Updated</span>
+                    </div>
+
+                    <div class="result-item errors">
+                        <strong id="errorCount">0</strong>
+                        <span>Errors</span>
+                    </div>
+
                 </div>
 
-                <div class="table-container">
 
-                    <table>
+                <div id="errorDetails" hidden>
 
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Datatype</th>
-                                <th>Description</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
+                    <h3>Import Errors</h3>
 
-                        <tbody id="tagsTableBody">
-                            <tr>
-                                <td colspan="5">Loading Tags...</td>
-                            </tr>
-                        </tbody>
-
-                    </table>
+                    <ul id="errorList"></ul>
 
                 </div>
 
             </div>
 
-        </section>
 
-    </main>
+            <div id="modalActions" class="modal-actions" hidden>
+
+                <button type="button" id="closeModalButton">
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
