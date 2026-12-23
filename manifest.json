@@ -1,0 +1,56 @@
+{
+	"$schema": "./CWC_manifest_Schema.json",
+	"mver": "1.2.0",
+	"control": {
+		"identity": {
+			"name": "REST API",
+			"version": "1.0",
+			"displayname": "RestAPI",
+			"icon": "./assets/Rest Icon.png",
+			"type": "guid://678029CB-BB67-4588-AC92-0084ACC9FC7E",
+			"start": "./control/frontend/index.html"
+		},
+		"metadata": {
+			"author": "Fabio Sabariego",
+			"keywords": [
+				"mail",
+				"e-mail"
+			]
+		},
+		"contracts": {
+			"api": {
+				"methods": {
+					"EnviaEmail": {
+						"parameters": {
+							"tagName": {
+								"type": "string"
+							},
+							"dateTime": {
+								"type": "string"
+							},
+							"group": {
+								"type": "string"
+							},
+							"msg": {
+								"type": "string"
+							},
+							"alarmText": {
+								"type": "string"
+							}
+						},
+						"description": "Metodo para Enviar Emails"
+					}
+				},
+				"events": {
+
+				},
+				"properties": {
+					
+				}
+			}
+		},
+		"types": {
+			
+		}
+	}
+}
